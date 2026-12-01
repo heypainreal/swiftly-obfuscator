@@ -2,9 +2,9 @@
 
 # ⚡ Swiftly
 
-### Swift source obfuscator & binary hardening engine
+### Обфускатор Swift-кода и движок бинарной защиты
 
-**Author: [heypain](https://t.me/heypaintech)** · Telegram: **[@heypaintech](https://t.me/heypaintech)**
+**Автор: [heypain](https://t.me/heypaintech)** · Telegram: **[@heypaintech](https://t.me/heypaintech)**
 
 ![Version](https://img.shields.io/badge/version-1.0.0-5B8DEF)
 ![macOS](https://img.shields.io/badge/macOS-12%2B-111111?logo=apple)
@@ -12,27 +12,29 @@
 ![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?logo=swift)
 ![Status](https://img.shields.io/badge/status-release-2EA043)
 
-**A compiled, signed build — no source code in this repository.**
+**Русский · [English](README.en.md)**
+
+**Скомпилированная подписанная сборка — исходного кода в этом репозитории нет.**
 
 </div>
 
 ---
 
-## Download
+## Скачать
 
-| Package | What it is | Download |
+| Пакет | Что это | Скачать |
 | :--- | :--- | :--- |
-| **Swiftly CLI** | Universal macOS binary + docs | [**swiftly-1.0.0-macos.zip**](https://github.com/heypainreal/swiftly-obfuscator/releases/latest/download/swiftly-1.0.0-macos.zip) |
-| **Swiftly.app** | App bundle with `CFBundleIdentifier = com.heypain.swiftly` | [**Swiftly-1.0.0-macos.app.zip**](https://github.com/heypainreal/swiftly-obfuscator/releases/latest/download/Swiftly-1.0.0-macos.app.zip) |
+| **Swiftly CLI** | Universal-бинарник для macOS + документация | [**swiftly-1.0.0-macos.zip**](https://github.com/heypainreal/swiftly-obfuscator/releases/latest/download/swiftly-1.0.0-macos.zip) |
+| **Swiftly.app** | App bundle с `CFBundleIdentifier = com.heypain.swiftly` | [**Swiftly-1.0.0-macos.app.zip**](https://github.com/heypainreal/swiftly-obfuscator/releases/latest/download/Swiftly-1.0.0-macos.app.zip) |
 
-Both packages contain a **universal binary** built for:
+Оба пакета содержат **universal binary** для:
 
 ```text
 x86_64  (Intel)
 arm64   (Apple Silicon)
 ```
 
-Minimum macOS: **12.0**.
+Минимальная версия macOS: **12.0**.
 
 ### SHA-256
 
@@ -41,7 +43,7 @@ Minimum macOS: **12.0**.
 ae678c9e593befc1c5a0133797fd008b41551124ca8c2712606244e3e809924e  Swiftly-1.0.0-macos.app.zip
 ```
 
-Verify on macOS:
+Проверка на macOS:
 
 ```bash
 shasum -a 256 swiftly-1.0.0-macos.zip
@@ -49,27 +51,27 @@ shasum -a 256 swiftly-1.0.0-macos.zip
 
 ---
 
-## What is Swiftly?
+## Что такое Swiftly?
 
-Swiftly is a **Swift source obfuscator and binary hardening helper** for macOS
-developers. It rewrites Swift sources before compilation:
+Swiftly — **обфускатор Swift-кода и помощник бинарной защиты** для разработчиков
+на macOS. Он переписывает Swift-исходники до компиляции:
 
-- renames project declarations;
-- encrypts string literals;
-- applies Mixed Boolean-Arithmetic (MBA) to proven integer operations;
-- blinds integer constants;
-- flattens eligible control flow into state machines;
-- routes selected calls through indirect trampolines;
-- optionally virtualizes safe integer operations into custom bytecode;
-- injects watermark, honeypot and runtime anti-tamper probes;
-- can harden Xcode build settings for release builds.
+- переименовывает объявления проекта;
+- шифрует строковые литералы;
+- применяет Mixed Boolean-Arithmetic (MBA) к доказуемо целочисленным операциям;
+- выполняет blinding целочисленных констант;
+- разворачивает подходящий control flow в state machine;
+- направляет выбранные вызовы через косвенные trampoline-диспетчеры;
+- опционально виртуализирует безопасные целочисленные операции в собственный байткод;
+- встраивает watermark, honeypot и runtime anti-tamper проверки;
+- может усиливать build settings Xcode для релизных сборок.
 
-It is **not** a packer, not a DRM system and not a server-side security
-boundary. See [LIMITATIONS.md](LIMITATIONS.md).
+Это **не** упаковщик, **не** DRM и **не** серверная граница безопасности.
+Подробности — в [LIMITATIONS.md](LIMITATIONS.md).
 
 ---
 
-## Install
+## Установка
 
 ### CLI
 
@@ -87,7 +89,7 @@ unzip Swiftly-1.0.0-macos.app.zip
 open Swiftly.app
 ```
 
-The `.app` is a background wrapper; the actual command is:
+`.app` — это background-обёртка; сама команда находится здесь:
 
 ```bash
 Swiftly.app/Contents/MacOS/swiftly --help
@@ -101,9 +103,9 @@ com.heypain.swiftly
 
 ---
 
-## Quick start
+## Быстрый старт
 
-### Xcode project
+### Xcode-проект
 
 ```bash
 swiftly obfuscate \
@@ -115,7 +117,7 @@ swiftly obfuscate \
   --verbose
 ```
 
-### Swift package or directory
+### Swift Package или папка
 
 ```bash
 swiftly obfuscate \
@@ -126,40 +128,40 @@ swiftly obfuscate \
   --verbose
 ```
 
-After obfuscation:
+После обфускации:
 
-1. build the project in Xcode / SwiftPM;
-2. run your test suite;
-3. verify with `strings`, `nm`, `otool`;
-4. ship the build.
+1. собери проект в Xcode / SwiftPM;
+2. прогони тесты;
+3. проверь бинарник через `strings`, `nm`, `otool`;
+4. выпускай сборку.
 
-Swiftly creates a backup before touching anything:
+Перед изменениями Swiftly создаёт бэкап:
 
 ```text
 swiftly-backups/<timestamp>/manifest.txt
 swiftly-output/<scheme>_<date>.txt
 ```
 
-Restore:
+Восстановление:
 
 ```bash
 swiftly restore --backup swiftly-backups/20260101-120000
 ```
 
-Keep `swiftly-output/` private — it contains the deobfuscation map.
+Держи `swiftly-output/` в секрете — там лежит карта деобфускации.
 
 ---
 
-## Profiles
+## Профили
 
-| Profile | Layers |
+| Профиль | Слои |
 | :--- | :--- |
-| **fast** | Symbol renaming + string encryption |
+| **fast** | Переименование символов + шифрование строк |
 | **balanced** | fast + MBA + trampolines + anti-debug |
-| **maximum** | balanced + control-flow flattening + constant blinding + honeypots + integrity checks + ghost decoys + VM virtualization |
+| **maximum** | balanced + control-flow flattening + blinding констант + honeypots + integrity checks + ghost decoys + VM-виртуализация |
 
-`maximum` enables anti-debug termination by default. Use `report` while
-developing:
+`maximum` по умолчанию включает anti-debug termination. Во время разработки
+используй `report`:
 
 ```bash
 --anti-debug-reaction report
@@ -167,7 +169,7 @@ developing:
 
 ---
 
-## Examples
+## Примеры
 
 ### Dry run
 
@@ -179,9 +181,9 @@ swiftly obfuscate \
   --dry-run
 ```
 
-Nothing is written.
+Ничего не записывается.
 
-### Reproducible build
+### Воспроизводимая сборка
 
 ```bash
 swiftly obfuscate \
@@ -191,9 +193,9 @@ swiftly obfuscate \
   --seed 123456
 ```
 
-The same seed produces the same sources and conversion map.
+Один и тот же seed даёт одинаковые исходники и conversion map.
 
-### Ignore names and strings
+### Исключить имена и строки
 
 ```bash
 swiftly obfuscate \
@@ -204,7 +206,7 @@ swiftly obfuscate \
   --ignore-strings "com.apple.security"
 ```
 
-### Force a runtime entry point
+### Указать runtime entry point вручную
 
 ```bash
 swiftly obfuscate \
@@ -224,13 +226,13 @@ swiftly obfuscate \
   --watermark "LICENSE-ACME-2026-0192"
 ```
 
-Extract:
+Извлечение:
 
 ```bash
 swiftly extract-watermark --path MyApp.app/MyApp
 ```
 
-### Deobfuscate a crash log
+### Деобфускация crash log
 
 ```bash
 swiftly deobfuscate \
@@ -238,7 +240,7 @@ swiftly deobfuscate \
   --conversion-map swiftly-output/MyApp_2026-01-01_12-00-00.txt
 ```
 
-### Harden build settings
+### Усиление build settings
 
 ```bash
 swiftly harden --project-file MyApp.xcodeproj --reflection-mode safe
@@ -246,132 +248,132 @@ swiftly harden --project-file MyApp.xcodeproj --reflection-mode safe
 
 ---
 
-## Terminal experience
+## Вывод в терминале
 
-Swiftly prints a live progress bar with:
+Swiftly показывает live progress bar с:
 
-- current file;
-- `N/M` index;
-- percentage;
-- elapsed time;
+- текущим файлом;
+- индексом `N/M`;
+- процентом;
+- elapsed;
 - ETA;
-- per-file notes: `strings`, `CFF`, `MBA`, `VM`, `bootstrap`;
-- final summary with counts, backup and conversion-map paths.
+- заметками по файлу: `strings`, `CFF`, `MBA`, `VM`, `bootstrap`;
+- финальной сводкой с количествами, путями backup и conversion map.
 
-Use:
+Флаги:
 
 ```bash
---no-color       # CI logs
---no-progress    # no live bar
---verbose        # detailed log
+--no-color       # для CI-логов
+--no-progress    # без live-шкалы
+--verbose        # подробный лог
 ```
 
 ---
 
-## CLI reference
+## CLI
 
 ```text
-swiftly obfuscate       Obfuscate a project or directory
-swiftly deobfuscate     Map crash-log symbols back to original names
+swiftly obfuscate       Обфускация проекта или папки
+swiftly deobfuscate     Деобфускация символов в crash log
 swiftly extract-watermark
-swiftly restore         Restore a backup
-swiftly harden          Add reflection/symbol-stripping build settings
+swiftly restore         Восстановление из бэкапа
+swiftly harden          Усиление build settings Xcode
 swiftly --version
 ```
 
-Key options:
+Основные опции:
 
-| Option | Description |
+| Опция | Описание |
 | :--- | :--- |
-| `-p, --project-file` | `.xcodeproj`, `.xcworkspace`, package directory or `.swift` file |
-| `-s, --scheme` | Scheme for Xcode projects |
+| `-p, --project-file` | `.xcodeproj`, `.xcworkspace`, папка пакета или `.swift` файл |
+| `-s, --scheme` | Scheme для Xcode-проекта |
 | `--profile` | `fast`, `balanced`, `maximum` |
-| `--seed` | Deterministic 64-bit seed |
-| `--ignore-public` | Keep `public`/`open` declarations |
-| `-t, --ignore-targets` | Targets to skip |
-| `-n, --ignore-names` | Symbol names to keep |
-| `--encrypt-strings` | Encrypt string literals |
-| `--ignore-strings` | Strings to keep clear |
-| `--flatten-control-flow` | State-machine transformation |
+| `--seed` | Детерминированный 64-битный seed |
+| `--ignore-public` | Сохранить `public`/`open` объявления |
+| `-t, --ignore-targets` | Пропустить targets |
+| `-n, --ignore-names` | Сохранить имена символов |
+| `--encrypt-strings` | Шифровать строковые литералы |
+| `--ignore-strings` | Строки, которые не шифровать |
+| `--flatten-control-flow` | Преобразование в state machine |
 | `--mba` | Mixed Boolean-Arithmetic |
-| `--blind-constants` | Integer constant blinding |
-| `--trampolines` | Indirect call dispatchers |
-| `--honeypots` | Decoy security routines |
-| `--vm` / `--virtualize` | Integer VM virtualization |
-| `--watermark` | Provenance tag |
-| `--integrity-check` | Mach-O / breakpoint checks |
-| `--anti-debug` | Debugger/hook checks |
-| `--anti-debug-reaction` | `report` or `terminate` |
-| `--entrypoint` | Runtime bootstrap function |
-| `--ghost-classes` | Synthetic decoy classes |
-| `--junk-code` | Ghost decoys preset |
-| `--strip-reflection` | Harden `.pbxproj` |
+| `--blind-constants` | Blinding целочисленных констант |
+| `--trampolines` | Косвенные call-диспетчеры |
+| `--honeypots` | Decoy-рутины |
+| `--vm` / `--virtualize` | Виртуализация целочисленных операций |
+| `--watermark` | Provenance-метка |
+| `--integrity-check` | Mach-O / breakpoint проверки |
+| `--anti-debug` | Проверки debugger/hook |
+| `--anti-debug-reaction` | `report` или `terminate` |
+| `--entrypoint` | Функция для runtime bootstrap |
+| `--ghost-classes` | Синтетические decoy-классы |
+| `--junk-code` | Пресет ghost decoys |
+| `--strip-reflection` | Усилить `.pbxproj` |
 | `--reflection-mode` | `safe`, `aggressive`, `disabled` |
-| `--homoglyphs` | Unicode homoglyph names |
-| `-d, --dry-run` | Analyze only |
-| `-v, --verbose` | Detailed logs |
-| `--no-color` | Disable ANSI colors |
-| `--no-progress` | Disable live progress |
+| `--homoglyphs` | Unicode-гомоглифы вместо имён |
+| `-d, --dry-run` | Только анализ, без записи |
+| `-v, --verbose` | Подробный лог |
+| `--no-color` | Отключить ANSI-цвета |
+| `--no-progress` | Отключить live progress |
 
 ---
 
-## What it protects against
+## От чего защищает
 
-| Layer | Reduces |
+| Слой | Против чего помогает |
 | :--- | :--- |
-| Symbol renaming | Class-dump, symbol search, API discovery |
-| String encryption | Plaintext `strings` in Mach-O |
-| Control-flow flattening | Linear disassembly, CFG recovery |
-| MBA | Pattern matching and simple decompilation |
-| Constant blinding | Magic-number searches |
-| Trampolines | Direct xref/call-graph reconstruction |
-| Anti-debug / hooks | LLDB, Frida, Substrate attachment |
-| Integrity checks | Patching and inline hooks |
-| Ghost decoys | Automatic class/type discovery |
-| VM virtualization | Native machine-code decompilation |
-| Watermark | Leak provenance and attribution |
+| Переименование символов | Class-dump, поиск по символам, discovery API |
+| Шифрование строк | Plaintext `strings` в Mach-O |
+| Control-flow flattening | Линейный дизассемблер, восстановление CFG |
+| MBA | Pattern matching и простое декомпилирование |
+| Blinding констант | Поиск magic numbers |
+| Trampolines | Прямые xref и восстановление call graph |
+| Anti-debug / hooks | LLDB, Frida, Substrate |
+| Integrity checks | Патчинг и inline hooks |
+| Ghost decoys | Автоматический поиск классов и типов |
+| VM-виртуализация | Декомпиляция нативного машинного кода |
+| Watermark | Происхождение утечки и атрибуция |
 
-**Reality check:** client-side protection can always be defeated with enough
-time and resources. Swiftly raises the cost; it does not make an app
-unbreakable. Secrets belong on the server.
+**Реальность:** клиентскую защиту всегда можно обойти при достаточном времени
+и ресурсах. Swiftly повышает стоимость атаки, но не делает приложение
+невзламываемым. Секреты должны жить на сервере.
 
 ---
 
-## Requirements
+## Требования
 
 - macOS 12+
-- Xcode 15+ / Swift 5.9+ for Xcode projects
-- `xcodebuild` for `.xcodeproj` / `.xcworkspace`
-- Intel or Apple Silicon
+- Xcode 15+ / Swift 5.9+ для Xcode-проектов
+- `xcodebuild` для `.xcodeproj` / `.xcworkspace`
+- Intel или Apple Silicon
 
-For libraries and binary frameworks use `--ignore-public`.
-
----
-
-## Security & limitations
-
-- Read [**LIMITATIONS.md**](LIMITATIONS.md) before shipping.
-- Keep `swiftly-output/` and `swiftly-backups/` private.
-- Do not ship dSYMs.
-- Use short-lived server-side tokens instead of long-lived embedded secrets.
-- Test with `--anti-debug-reaction report` before `terminate`.
+Для библиотек и бинарных фреймворков используй `--ignore-public`.
 
 ---
 
-## Author
+## Безопасность и ограничения
+
+- Прочитай [**LIMITATIONS.md**](LIMITATIONS.md) перед релизом.
+- Держи `swiftly-output/` и `swiftly-backups/` в секрете.
+- Не поставляй dSYM.
+- Используй короткоживущие серверные токены вместо долгоживущих секретов в бинарнике.
+- Тестируй с `--anti-debug-reaction report` перед `terminate`.
+
+---
+
+## Автор
 
 **heypain**
 
 - Telegram: [@heypaintech](https://t.me/heypaintech)
 - Copyright © 2026 heypain. All rights reserved.
 
-Built with love for the Swift community.
+Сделано с любовью к Swift-сообществу.
 
 ---
 
-## License
+## Лицензия
 
-See [LICENSE](LICENSE) in the downloaded package.
+См. [LICENSE](LICENSE) в скачанном пакете.
 
-For commercial licensing, support or custom work, contact
+По вопросам коммерческой лицензии, поддержки и кастомной работы:
 [@heypaintech](https://t.me/heypaintech).
